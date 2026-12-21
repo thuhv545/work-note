@@ -1,0 +1,59 @@
+NON-BLOCK UI OR ANY BGR-THREAD
+	await: nhận buzzer, trả control cho UI đến khi xong thì thực hiện dòng kế
+	async: hàm này có await
+	Task: buzzer (hẹn nhận kq), "string res = await t1/await t1"
+QT (sig/slot): 1990
+EVENT (C#): 2000
+ASYNC: 2012 (có thể dùng event thay thế, nhưng code phân mảnh khó đọc và nhiều thứ rườm rà)
+	
+======================================================
+using System;
+using System.Threading.Tasks;
+using System.Threading;
+
+class Program
+{
+    public static async Task Main()
+    {
+        Console.WriteLine("Hello 21 December");
+        Task t1 = waitForSomething();
+        Console.WriteLine("Main cont...");
+        await t1;
+    }
+
+    public static async Task waitForSomething()
+    {
+        await Task.Delay(3000);
+        Console.WriteLine("Done");
+	return;
+    }
+}
+
+======================================================
+using System;
+using System.Threading.Tasks;
+using System.Threading;
+
+class Program
+{
+    public static async Task Main()
+    {
+        Console.WriteLine("Hello 21 December");
+        Task<string> t1 = waitForSomething();  // start work
+        Console.WriteLine("Main cont...");
+        string res = await t1;  // wait here (no block) but delay next line
+        Console.WriteLine(res);
+    }
+
+    public static async Task<string> waitForSomething()
+    {
+        await Task.Delay(3000);
+        return "Done";
+    }
+}
+
+
+
+======================================================
+
+

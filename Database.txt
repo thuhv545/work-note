@@ -1,0 +1,9 @@
+============= DB ==============
+	- ORM là một kỹ thuật/ phương pháp kết nối code với CSDL (bảng => class, dòng => object)
+	- EF CORE là một ORM dành riêng cho .NET (hay dùng: DBCONTEXT, DBSET)
+	- LINQ là một tính năng trong C#, cho phép truy vẩn theo phong cách SQL, truy vấn được các Collection, DB, JSON/XML
+		=> không liên quan đến DB hay ORM, đừng nhầm lẫn 
+		=> không cần câu lệnh truy vấn DB kiểu chuỗi "SELECT...", không cần foreach List<int>, không cần duyện DOM XML
+		=> EF CORE dịch lệnh LINQ sang chuỗi truy vấn, lấy dữ liệu từ DB rồi map thành các đối tượng trong C#
+
+	- SQLite: app giao tiếp với một file duy nhất, SQL Server: app giao tiếp với SQL server chạy trên máy. Code cơ bản giống nhau

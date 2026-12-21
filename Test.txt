@@ -1,0 +1,20 @@
+============ TEST =============
+	using DRegisterShape.Presentation.Formatting;
+
+	using Xunit;
+
+	namespace DRegisterShape.Tests.Core
+	{
+    		public sealed class ClassName
+		{}
+	}
+
+	- View => Test Explorer
+	- Khai báo "using AppName.ModuleName" để lấy hàm ra test
+	  Khai báo "using Xunit" để dùng [Fact][Theory][InlineData(dat1, dat2)], Assert.Equal(...), Assert.True/False(...)
+	- Dùng [Fact] khi dữ liệu kiểm tra đã cố định. Dùng [Theory] khi muốn chạy cùng một logic với nhiều bộ dữ liệu (truyền vào hàm test).
+		- Mỗi phương thức có `[Fact]` \= **một test case**
+		- Mỗi dòng `[InlineData]` trong một `[Theory]` \= **một test case riêng**
+
+	- MainPoint: lấy ra một hàm, truyền vào giá trị và đầu vào xem kết quả đầu ra có như expected ko
+	- AAA: Arange (chuẩn bị dữ liệu) - Act (chạy hàm cần test trên bộ dữ liệu đã chuẩn bị) - Assert (kiểm tra output có giống expected ko)

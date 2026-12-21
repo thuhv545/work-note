@@ -1,0 +1,27 @@
+=========== HOTKEY ==========
+
+	TOP: 	> CLICK REF trên đầu method (CodeLens: xem chỗ gọi)
+		> CTRL + CLICK (đi tới def, cấu hình Peek trong TextEditor > General) 
+		> CTRL + T (tìm method/class...)
+	
+	- Type không có "ref" trên đầu thì không phải nơi khai báo, tức là được gọi từ file khác / định nghĩa ở chỗ KHÁC
+
+	- CTRL+ALT+T: xem outline
+
+	- CTRL + T: tìm class
+		f: file
+		t: type (class/struct/enum/interface)
+		m: method (method, prop, field)
+
+	- CTRL + SHIFT + F: tìm trong toàn bộ Project
+	- CTRL + SHIFT + A: add new class (.cs)
+	- CTRL + RR: đổi tên
+		Chuột phải Rename: rename class/method đồng bộ trong PROJECT
+	- CTRL + G: Xem nhanh số dòng code, nhảy đến dòng cụ thể
+
+	- CTRL + L: Xóa dòng
+	- CTRL + D: Nhân bản dòng xuống dưới
+	- ALT + CHUỘT: Chỉnh sửa vertical (khối code)
+	- CTRL -: Quay lại vị trí chỉnh sửa trước đó
+
+	- SHIFT + ENTER: tự thêm cặp {} và nhảy vào giữa

@@ -1,0 +1,166 @@
+Sản phẩm (Kết quả) là tối thượng
+Kiến thức và nghiệp vụ-cộng tác là cốt lõi (C# và git-test, db, design patterns)
+Phải thật lạnh lùng và dứt khoát ở khoản này thì mới tiến bộ được
+
+"you dont need to like me, you just need to acknowledge what i did"
+
+=========== TẠO PROJ ========
+
+	Tạo project chùm: 
+		+ Tạo "Blank Solution" (sẽ tạo Folder MySol/Sol.sln rồi thêm các proj con vào MySol/)
+		+ Chuột phải solution > Add Project (WPF Project)
+
+	Phân biệt prj chính(.exe)/phụ(.dll): Dựa vào Template khi bạn bấm tạo Project mới (App/Class Library) {bản chất: thẻ <OutputType> trong .csproj, bỏ file App.xaml}
+	Để thêm thư viện (proj phụ) có hai cách: 
+		+ Sửa .csproj hoặc
+		+ Chuột phải "Dependencies" => "Add Proj Ref" 
+			> xong using là dùng các class thoải mái
+
+=========== DESIGN ==========
+
+	Gemini bảo ClassDiagram, SequenceDiagram, ActivityDiagram và UseCaseDiagram là phổ biến nhất
+	ChatGPT 5.6Luna bảo SysArchitect > Class > Sequence > Component > Activity
+
+	Tuy nhiên theo cảm quan mình thấy: Class(ERD) > Sequence > UseCase (xem UseCase đầu tiên để hiểu sơ bộ hoạt động)
+
+========== C# ===============
+	- Nên để namespace ở đầu mỗi file: (từ C# 10 - .NET 6)
+		namespace Project.Folder;
+		(file thường chỉ một namespace và NÊN chỉ 1 class)
+	- Thường được VS tự động gen;
+		using System;
+		using System.Linq; ...
+
+	- Tất cả các function, statement phải được gói trong Class; Main cũng vậy;
+	- Khi ấn "Run" thì chương trình sẽ tìm Main method (static) để chạy, gói trong Class tên gì cũng được (thường là Program)
+		>> Tìm trong tất cả các class/file
+		>> Thường mỗi file chỉ chứa 1 class
+		>> Luôn tích chọn "do not use top-level statements
+		>> Luôn gõ using System; thủ công dù không bắt buộc
+	- namespace đơn giản là để định vị các Class (đóng gói các Class hoặc ns khác) // ns, using chỉ là các chỉ thị biên dịch, nên có thể đứng ngoài class
+	- Phải dùng truyền kiểu <ref> nếu muốn thay đổi dữ liệu biến truyền vào
+	#######################################################################################################################
+
+	- CONTAINER
+		>> ADD, [], REMOVE
+		>> using Sys.Collections.Generic;
+
+		CHAR: kiểu ký tự, nháy đơn (kép lỗi, mảng lỗi): 'a' 'b'
+		CHAR[]: mảng ký tự, char[] x = { 'a', 'b', 'c' }; (nháy kép "abc" sẽ lỗi, đơn cũng lỗi)
+		STRING: nháy kép "abc" (đơn lỗi, mảng lỗi), CHỈ ĐỌC do chuỗi thường làm path, URL ko đổi, thao thác qua index s[i], các hàm Contains(), StartsWith(), Equals()
+		=> tóm lại 3 kiểu này hoàn toàn phân biệt, cú pháp khai báo không được lẫn lộn
+
+		ARRAY: int[], char[] khi khai báo cần chỉ rõ kích thước, khi truyền thì ko cần DoSomething(int[] nums);
+		HSET, DICT: 
+
+	#######################################################################################################################
+	- ACCESS MOD: internal
+		internal method1 == method1 can only be accessed in THIS project (for dev, internal helpers)
+	- INHERITANCE: sealed
+		sealed class A == A cant have child
+		sealed method1 == method1 cant be override by sub-class
+		no sealed field
+	- PROPERTY: (vd: Age) có chức năng như một thuộc tính public, được định nghĩa kèm get/set
+		Nhưng bản chất là một wrapper quanh thuộc tính private _age
+		Khi thay đổi, ví dụ _age không được âm thì chỉ cần thêm điều kiện vào hàm set là được
+		Chỉ dùng PROP không dùng PUBLIC ATT (anti-pattern)
+		NHẬN BIẾT PROP: Không có ngoặc tròn (), theo sau bởi {get; set;} hoặc => (expression-bodied là chỉ get)  
+			public string Name => _name = value; sẽ gây lỗi vì đây là PROP chỉ get, get thì không hiểu value là gì
+		VALUE sẽ được truyền tự động vào set (khi gán PROP = value ở bên ngoài)
+		AUTO thì auto cả {get; set;} thủ công thì thủ công cả {get => _name; set => _name = value;} ko sẽ lỗi
+	- !LƯU Ý: tuyệt đối tránh THUỘC TÍNH PUBLIC, dùng Property thôi
+	- THUỘC TÍNH PRIVATE: đặt tên kiểu _camelCase
+
+	- PHÉP GÁN trả về giá trị của vế trái sau gán, vd: result = (a = 10) sẽ trả về result = 10
+
+	- Thứ tự các member class: FIELD - KHỞI TẠO() - PROPERTY - PHƯƠNG THỨC() (nên đổi thành _field, PROP, Phương thức())
+	- Thuộc tính hay dùng luôn vd: public string Name {get; set;}, ko cần thông qua một _privateMember cụ thể. (truy xuất: A.Name)	
+	- Thứ tự khai báo: SCOPE - TYPE - NAME
+	- OBJECT INITIALIZER: new A { Prop = 20 }; đỡ phải tách xuống dòng A.Prop = 20; nhiều trường hợp buộc khai báo trong OI (init).
+
+	- ACTION<inputType> : một hàm/delegate có thể nhận input không trả giá trị, cách gọi: action("Hello");
+		có thể gán: action = lambda;
+		có thể gọi: action();
+	  FUNC<inType1, inType2..., outType> : một "đối tượng hàm" có thể nhận nhiều input và trả về giá trị, thường define kiểu lambda
+		Func<int, string> f = intVal => "Hello";  // f(5) = "Hello" 
+	  DELEGATE outType FuncName(inType1, inType2);
+	  	   FuncName func = (x, y) => x+y;
+		   func(2, 3) // = 5;
+	  EVENT là một delegate đặc biệt
+		Event là lớp bảo vệ (wrapper) bên ngoài Delegate, giúp áp dụng nguyên lý đóng gói (Encapsulation),
+			chỉ cho phép bên ngoài đăng ký/hủy đăng ký (+=, -=) chứ không cho phép gọi trực tiếp hay xóa sạch danh sách Subscribers.
+	  LAMBDA
+		() => "Hello"; : không có tham số
+		x => x*x;
+		(x, y) => x*y;
+		x => { x += 2; return x; } : khi kiểu trả về phức tạp nhiều lệnh dùng return, nhiều giá trị trả về thì gói vào tuple hoặc class;
+
+		lambda: input => output
+			(a, b) => a+b
+			(a, b) => { sum = a + b; return sum; }
+		l.Sort(lambda)
+
+	- TUPLE ko có từ khóa tuple, khai báo kiểu:
+		(string Name, int Age) person = ("Thu", 28)  // var person = ("Thu", 28);
+		var person = (Name: "Thu", Age: 28); 
+	- RECORD (khá giống class, có điều field không đổi, so sánh bằng value) // có thể khởi tạo với "with"
+	- VAR = C++ AUTO (compiler nội suy)
+	- OBJECT thường dùng làm tham số cho phương thức khi gọi với đối số có kiểu khác nhau
+	- PATTERN MATCHING (IS)
+		if (obj is string s)  // nếu obj là string thì gán nó cho s rồi dùng bên dưới
+		{
+    		    // Sử dụng biến s ở đây
+		}
+		string s = obj as string;  // ép kiểu an toàn thay cho (string) obj;
+	- GENERIC
+		C++: template <typename T>
+		C#:  <T>  (cứ đặt <T> ngay sau tên hàm hay class là được)
+			vd: T add<T>(T a, T b) {return a;}
+			    class MyClass<T> {private T a;}
+
+			    T add<T>(T a, T b)
+				where T : INumber<T>  // ràng buộc T phải hỗ trợ phép cộng
+				 {return a;}
+	- PHƯƠNG THỨC VIẾT GỌN: 
+		public void Execute(object? parameter) => _execute(parameter);  
+		// chú ý: có dấu ngoặc thì là method not property/field; method ko đi với lamda
+		// có thể hiểu là: bỏ toàn bộ {} và return, giá trị sau "=>" chính là giá trị trả về
+
+	- FOREACH (var v IN enum) {};
+	- SWITCH EXPRESSION:
+		// Đặt BIẾN role lên trước, rồi đến từ khóa switch, rồi đến khối {}
+		double discount = role switch
+		{
+   			"Admin" => 0.3,
+    			_ => 0.0	// _ == default
+		};
+
+	- ATTRIBUTE
+		[Theory] 
+		Thường đứng trước class/method/prop để hướng dẫn framework cách xử lý method đó
+		Là metadata được gắn vào .dll của project. Khi chạy xUnit sẽ sẽ dùng reflection để đọc metadata
+		"reflection" giúp chương trình nhìn vào chính code của nó khi đang chạy
+	- SPAN<T> MEMORY<T>
+	- ASYNC/AWAIT, TASK
+		+ async là một mod của phương thức, tức là nằm trong khai báo hàm. Trong hàm NÊN có AWAIT. NÊN trả về TASK
+		+ await là một operator (toán tử) dùng để tạm dừng "hàm có thể chờ"/Task và chờ kết quả. PHẢI DÙNG TRONG HÀM ASYNC
+		+ trong hàm ASYNC có AWAIT, theo sau AWAIT phải là TASK
+		+ await trả về biến kiểu T nếu theo sau nó là Task<T>
+			vd: 
+			async Task<int> CalculateAsync() 
+			{ 
+    			    await Task.Delay(1000);
+    			    return 10 + 20; 
+			}
+			int result = await CalculateAsync();  // có thể bỏ int result được chỉ gọi await để chờ Task
+		+ Không giống như hàm thông thường thực thi liên tục từ trên xuống dưới rồi biến mất khỏi Stack, 
+		  một hàm async được trình biên dịch C# cắt nhỏ thành các đoạn trạng thái.
+		+ Nhờ tính chất này, khi gặp lệnh await, hàm có thể tạm dừng, "cất" các biến cục bộ vào một cấu trúc trên Heap, 
+		  trả luồng về cho hệ thống, và sau đó khôi phục lại chính xác trạng thái cũ để chạy tiếp phần còn lại khi có kết quả.
+		+ MẸO: Hàm ASYNC chờ một TASK vụ được đánh dấu bởi AWAIT   // HÀM ASYNC (hay hàm bất đồng bộ - hàm có chờ nhưng ko bị khóa cứng) - THAO TÁC AWAIT
+		    task: Chờ đợi (I/O): Không tốn thread nào cả, do Hệ điều hành / Phần cứng lo.
+		    task: Tính toán nặng (CPU): Được đẩy ra một thread của ThreadPool để chạy (thông qua Task.Run).
+
+
+
+
