@@ -1,7 +1,8 @@
 NON-BLOCK UI OR ANY BGR-THREAD
-	await: nhận buzzer, trả control cho UI đến khi xong thì thực hiện dòng kế
+	await: nhận buzzer/phiếu hẹn, trả control cho UI đến khi xong thì thực hiện dòng kế
 	async: hàm này có await
-	Task: buzzer (hẹn nhận kq), "string res = await t1/await t1"
+		>> Task: buzzer (hẹn nhận kq), "string res = await t1/await t1"
+		>> Theo sau ASYNC là "TASK", theo sau await cũng là TASK
 QT (sig/slot): 1990
 EVENT (C#): 2000
 ASYNC: 2012 (có thể dùng event thay thế, nhưng code phân mảnh khó đọc và nhiều thứ rườm rà)
@@ -56,4 +57,8 @@ class Program
 
 ======================================================
 
-
+When to use what
+Need				Use
+Quick background work		Task.Run (lock là một keyword, dùng trên object: lock (obj))
+Waiting on I/O (network, files)	async/await, not threads
+Loop over many items in parallel	Parallel.For / Parallel.ForEach
