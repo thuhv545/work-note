@@ -1,0 +1,19 @@
+// tạo repo online, tạo thư mục local, vào local và gõ các dòng sau
+
+	git init			#0. the default branch is master, check by "git status", muốn đổi tên: "git branch -M main" (-M for force Move)
+	git add .
+	git commit -m "first commit"
+
+	git remote add origin <url>     # 1. say where the online repo is
+	git push -u origin master       # 2. send the code to online repo, branch master
+
+// giải thích
+
+	git remote add origin <url>     # 1. ĐẶT nickname: origin = <url>
+	git push -u origin master       # 2. DÙNG nickname: gửi tới nơi tên "origin"
+	
+	=> có thể đặt nhiều nickname cho remote origin/backup... bản chất vẫn trỏ tới cùng url và remote vẫn chỉ có 1 repo
+	=> đa phần dùng origin là đủ rồi, trừ th hai cách kết nối tới cùng repo
+		git remote add origin     https://github.com/alice/my-project.git
+		git remote add origin-ssh git@github.com:alice/my-project.git
+	
