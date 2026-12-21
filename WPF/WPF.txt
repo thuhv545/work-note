@@ -1,0 +1,92 @@
+
+=========== MẸO ===============
+	+ Click Control để chọn, 2 click chậm để edit, double-click để tạo slot trong code-behind
+
+=========== TẠO PROJ ==========
+
+	Tạo project chùm: 
+		+ Tạo "Blank Solution" (sẽ tạo Folder MySol/Sol.sln rồi thêm các proj con vào MySol/)
+		+ Chuột phải solution > Add Project (WPF Project)
+	Kéo thả Control:
+		+ View > Toolbox
+		// khong nen + Nên để hiển thị lưới trong cửa sổ Design, Hiện thị Design và XAML dạng hai tab cho dễ nhìn (không chia đôi view)
+
+=========== Cấu trúc chung =====
+
+	- AAA: 2 file App và AssemInfo là mặc định cho App (ClassLib thì ko cần)
+		AssemblyInfo.cs để cấu hình theme cho App (style các nút nhấn, nhãn, text box...)
+	- Khi build:
+		- "dotnet build gọi MSBuild": xử lý XAML và sinh code (Sinh App.g.cs chứa Main() và phần lớn class "App").
+		- ".NET runtime/CLR": chạy chương trình đã build. ("WPF": dùng "StartupUri" để mở cửa sổ ban đầu.)
+		- "App.xaml.cs": phần code mở rộng cho class "App" (code chính ở : App.g.cs)
+
+=========== WPF ================
+
+	- XAML: <Window> <Grid> <StackPanel> <...>
+	- PARTIAL: class được khai báo trên nhiều file (thường là một file được gen tự động .g.cs và một file để ta code .xaml.cs)
+
+	- MVVM: 
+		Model: chỉ chứa class dữ liệu thô 
+		View: (.xaml và code-behind) chỉ chứa event-handlers và quản lý cửa sổ
+		ViewModel: logic nghiệp vụ (ví dụ báo cho View cập nhật khi dữ liệu Model thay đổi)
+	- ViewModel gọi PC.Invoked(propName) => bắn propName đến View qua cơ chế Binding:  <TextBox Text="{Binding propName}" />
+		ViewModel chỉ chuẩn bị dữ liệu cho View đến lấy, View có thể thay đổi hoàn toàn (WPF sang MAUI) mà VM ko cần update gì
+		MVVM khác MVC, MVC thường dùng ở WEB, MVVM dùng trong APP	
+	
+	- x:Name: đặt tên để truy cập control từ C#. (truy cập TextBox từ trong code)
+	  Click="..." và các event khác: nối với hàm trong code-behind.
+	  Các control: Grid, StackPanel, TextBlock, TextBox, Button.
+	
+BINDING
+	// XAML-side
+	"Binding" là sợi dây nối thuộc tính giao diện với dữ liệu trong C#. DataContext cho WPF biết cần tìm dữ liệu ở đối tượng nào.
+	"Mode=TwoWay" cho phép thay đổi đi cả hai chiều: giao diện → C# và C# → giao diện.
+	// C#-side
+	"INotifyPropertyChanged" là cam kết rằng đối tượng sẽ báo khi một thuộc tính đổi.
+	"OnPropertyChanged("TênThuộcTính")" là cách phát thông báo đó. WPF nghe được thì đọc lại giá trị và cập nhật giao diện.
+	
+	// "ObservableCollection" báo riêng khi danh sách được thêm/xóa mục; bản thân nó đã cài INotif và tự bắn OnPropChanged khi sửa data
+
+========== CONTROL ==============
+
+	- Nhóm hiển thị: TextBlock, ListBox (cột), ListView (bảng)
+	- Nhóm đọc-ghi: TextBox, Button, CheckBox, ComboBox, DataGrid (bảng cho sửa)
+	- Nếu chỉ chọn một nhóm để học trước, hãy nắm: [Grid, StackPanel,] TextBlock, TextBox, Button, CheckBox, ComboBox, ListBox, DataGrid
+
+	- Nhóm bố cục (Grid/StackPanel): 
+		+ Margin: khoảng cách ngoài (lề), ví dụ: Margin = "20"
+	- Nhóm hiển thị dữ liệu (TextBox, ComboBox, ListBox)
+		+ x:Name: dùng để truy cập từ code-behind
+	- Nhóm điều khiển (Button, CheckBox)
+		+ Content: đặt tên nút nhấn
+		+ Click: gọi hàm này trong code-behind
+
+=================================
+GRID
+	- Quy định số hàng và cột ngay trên đầu qua thẻ <Grid.ColumnDefinations> và <Grid.RowDefinations>
+	- Nội dung mỗi ô thường sẽ là một control ví dụ: <Button Grid.Row="0" Grid.Column="0" Content="C"  Click="Clear_Click" />
+	- Ví dụ lưới 4x4 buttons
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Hàng 0 -->
+            <Button Grid.Row="0" Grid.Column="0" Content="C"  Click="Clear_Click" />
+            <Button Grid.Row="0" Grid.Column="1" Content="⌫" Click="Back_Click" />
+	    ...
+	</Grid>
+
+	
+

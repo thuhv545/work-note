@@ -1,0 +1,87 @@
+
+	event là một từ khóa trong C#
+	event - handler là cơ chế tương tự sig/slot
+	event được kích hoạt khi prop thay đổi qua: 
+		EVENT.Invoke("PROP");
+	handler (delegate - dạng hàm) gắn với event sẽ được gọi:
+		EVENT += HANDLER
+
+	delegate xuất hiện ngay phần khai báo event
+	delegate quy định dạng handler (hàm) mà event kích hoạt
+
+
+
+
+
+
+=== KHUNG ===
+
+// ĐỊNH NGHĨA
+delegate void Dele(string msg)
+class Control
+{
+	event Dele Ev;
+	void Activate()
+		Ev.Invoke(msg)
+}
+
+
+// HOẠT ĐỘNG activate -> event -> handler
+void Main()
+{
+	Ev += Handler;  // không ngoặc
+	// Activate được gọi thủ công hoặc qua UI...
+}
+
+void Handler(string msg)
+{
+	// xử lý msg
+}
+
+
+
+
+
+
+
+
+=== FULL VD ===
+
+using System;
+
+// 1. Delegate: mô tả hình dạng của hàm sẽ được gọi
+public delegate void ClickHandler(string message);
+
+public class Button
+{
+    // 2. Event: dùng kiểu delegate ở trên
+    public event ClickHandler? Clicked;
+
+    public void Click()  // được kích hoạt từ Main/UI
+    {
+        Console.WriteLine("Button bị bấm");
+        Clicked?.Invoke("Xin chào");     // 3. Phát event: gọi mọi hàm đã đăng ký
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        var btn = new Button();
+
+        // 4. Đăng ký hàm lắng nghe bằng +=, lưu ý: chỉ đăng ký chứ chưa kích hoạt (được Invoke)
+        btn.Clicked += OnClicked;
+        btn.Clicked += msg => Console.WriteLine("Lambda nhận: " + msg);
+
+	// 5. Sự kiện kích hoạt các handler gắn với event, gọi thủ công hoặc qua UI
+	// 0. Là sự kiện kích hoạt toàn chuỗi
+        btn.Click();
+    }
+
+    static void OnClicked(string message)    // đúng hình dạng: nhận string, trả void
+    {
+        Console.WriteLine("OnClicked nhận: " + message);
+    }
+}
+	

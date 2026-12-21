@@ -1,3 +1,5 @@
+Microsoft.EFCore./.Data.
+
 ============= DB ==============
 	- ORM là một kỹ thuật/ phương pháp kết nối code với CSDL (bảng => class, dòng => object)
 	- EF CORE là một ORM dành riêng cho .NET (hay dùng: DBCONTEXT, DBSET)
