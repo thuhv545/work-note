@@ -2,6 +2,10 @@
 ADO.NET
 
 	- Cần package: Microsoft.Data.Sqlite (để tạo file .db và dùng code tương tác với db)  // để mở file db dùng DB Browser
+	- ADO phục vụ mở kết nối và truyền dữ liệu với SQL-S thông qua giao thức TDS
+		Ứng dụng .NET (ADO) → Microsoft.Data.SqlClient (→ TDS) → SQL Server
+	- Dữ liệu truy vấn: câu truy vấn "SELECT * FROM..." được đóng đúng định dạng TDS rồi gửi Server
+	  Dữ liệu trả về: dạng chuỗi byte, khi giải mã sẽ được các ROW, mỗi ROW lại có String, Int... chứ không phải chuỗi liền rồi parse sang số
 
 	- Mỗi khi truy vấn cần tạo connection mới, dùng using để tự động Dispose()
 
@@ -18,6 +22,9 @@ ADO.NET
 
 EFCORE
 	- Cần package: Microsoft.EntityFrameworkCore.Sqlite
+	- EFCore dùng provider ADO.NET ở bên dưới để kết nối và giao tiếp với database.
+	- EFCore Dịch LINQ thành chuỗi truy vấn (rồi truyền cho ADO truyền xuống Server)
+	  ADO dịch bảng trả về từ Server thành các điểm dữ liệu String, Int... rồi EFCore dịch thành obj
 
         static void Main()
         {
