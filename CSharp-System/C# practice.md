@@ -1,5 +1,7 @@
 Đây là những nhóm cú pháp nên luyện cho thuộc tay, xếp theo mức độ hay gặp.
 
+Tips: Luyện theo cụm: (Collection, LINQ, Generics)  (Class, Interface, PatternMatching) (Async, File, TryCatch, Event)
+
 ## 1. Nền tảng
 
 ```csharp
