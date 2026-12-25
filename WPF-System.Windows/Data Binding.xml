@@ -1,0 +1,97 @@
+<Window x:Class="Bai3.DataBinding.Window1"
+	    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:local="clr-namespace:Bai3.DataBinding"
+        Title="Window1" Height="450" Width="800">
+		
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Window.Resources>
+	
+    <StackPanel>
+        <TextBox Text="HELLO"/>
+		<local:UserControl1/>
+        <ListBox ItemsSource="{Binding Names}"/>
+
+        <ProgressBar Visibility="{Binding IsBusy,
+                          Converter={StaticResource BoolToVisibility}}" Height="20" Value="65"/>
+    </StackPanel>
+</Window>
+
+
+	LV1: DataBinding && CodeBehind-OnClick()
+	LV2: DataBinding && ICommand (tách UI vs code, MVVM thủ công)
+	LV3: MVVM (lv2 packaged)
+
+	>> INotif: khi bind 2 chiều, giao diện thay đổi thì báo cho data update dễ, chiều ngược lại phải BÁO (vì ko thể loop check data liên tục)
+	>> ObservableCollection: sẽ cập nhật UI khi Add, Remove phần tử, nội dung phần tử muốn update UI phải INotif riêng. 
+							 ListBox chỉ 1 chiều (chiều còn lại phải tự code). DataGrid cho 2 chiều
+	>> <local:UserControl1/>: UserControl, người dùng tự định nghĩa ví dụ Label+TextBox để tái sử dụng
+	>> ResourceDictionary: chứa các tài nguyên có thể tái sử dụng, qua x:Key, ví dụ <Window.Resources>, <Application.Resources>
+	>> <Window.Resources>: style, converter (convert dữ liệu thành dạng mà UI có thể hiểu) (ngoài ra còn: brush, template, icon, animation)
+		StaticResource: sẽ tìm trong x:Key trong <Window.Resources>. Nếu muốn dùng converter ở mọi cửa sổ, đặt nó trong <Application.Resources> của App.xaml.
+		Có thể định nghĩa cả <Style> trong <Window.Resources>
+		<Window.Resources>
+			<Style TargetType="{x:Type ProgressBar}">
+				<Setter Property="Height" Value="18" />
+				<Setter Property="Foreground" Value="MediumSeaGreen" />
+				<Setter Property="Background" Value="LightGray" />
+			</Style>
+		</Window.Resources>
+		BooleanToVisibilityConverter là một class có sẵn trong WPF (IValueConverter), cài các phương thức Convert(), ConvertBack().
+	>>  <DataTemplate>: Tùy biến hiển thị phần tử, ví dụ hiển thị danh sách chỉ tên (thay vì hiện cả họ tên nếu ko dùng template)
+			<ListBox ItemsSource="{Binding People}">
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Name}" />
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+			
+	>> Binding nâng cao và validation
+		Làm quen với RelativeSource, ElementName, FallbackValue, TargetNullValue và cách hiện lỗi nhập liệu. 
+		Chúng thường xuất hiện khi control cần bind tới một đối tượng khác hoặc dữ liệu không hợp lệ.
+		
+		
+		
+		
+	INotifyPropertyChanged
+		Cốt yếu: Binding cần biết khi thuộc tính của đối tượng đổi để cập nhật giao diện. Hãy triển khai INotifyPropertyChanged và phát sự kiện trong setter.
+		
+		using System.ComponentModel;
+		using System.Runtime.CompilerServices;
+
+		public class Person : INotifyPropertyChanged
+		{
+			private string _name = "";
+			public string Name
+			{
+				get => _name;
+				set
+				{
+					if (_name == value) return;
+					_name = value;
+					OnPropertyChanged();
+				}
+			}
+			public event PropertyChangedEventHandler? PropertyChanged;
+
+			private void OnPropertyChanged(
+				[CallerMemberName] string? propertyName = null)
+				=> PropertyChanged?.Invoke(
+					this, new PropertyChangedEventArgs(propertyName));
+		}
+		
+		Giờ nếu Name đổi trong C#, giao diện đang bind tới Name sẽ được thông báo và cập nhật. Không có thông báo này, giao diện có thể vẫn hiện giá trị cũ.
+		Chốt lại: Gán Name="aaa" >> kích hoạt setter >> invoke PC >> update UI
+		
+	ICommand
+		<Button Content="Say Hello"
+			ommand="{Binding SayHelloCommand}" />
+		
+		public ICommand SayHelloCommand { get; }	// khai báo prop
+		public MainViewModel()
+		{
+			SayHelloCommand = new RelayCommand(		// khởi tạo prop, bấm button gọi MsgBox
+				() => MessageBox.Show("Hello"));
+		}
+		public class RelayCommand : ICommand {cài đặt...}

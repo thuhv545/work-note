@@ -55,6 +55,8 @@ dict.ToDictionary(kv => kv.Key, kv => kv.Value);
 
 ## 4. Class, record, property
 
+Phân biệt nhanh Class và Method: Method thường bắt đầu bằng động từ, Class: danh từ (hoặc di chuột vào xem hiện class ko)
+
 ```csharp
 public class Person
 {
@@ -88,6 +90,12 @@ public class Repo<T> where T : class, new() { }
 Luyện kỹ `where` constraint, vì nó quyết định bạn được làm gì với `T`, đúng như câu hỏi `item.Key` ở trên.
 
 ## 7. Delegate, lambda, Func/Action
+
+Action, Pred, Func chính là delegate, ko có tên riêng thôi
+
+Delegate void MyDele(int x); 
+
+MyDele act =  doSomething; // <=> Action<int> act = doSomething;  // doSomething là một đoạn chỉ thị/mã; doSomething() là lời gọi; act là địa chỉ
 
 ```csharp
 Func<int, int, int> add = (a, b) => a + b;

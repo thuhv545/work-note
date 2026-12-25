@@ -1,0 +1,6 @@
+
+	Everything: tìm tên file/thư mục nhanh
+	LightShot: chụp ảnh màn hình kèm chú thích
+	Stretchly: nhắc nghỉ mắt mỗi 20p
+	Caffeine: giữ máy ko lock màn hình
+	

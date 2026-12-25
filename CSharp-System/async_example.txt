@@ -1,8 +1,16 @@
 NON-BLOCK UI OR ANY BGR-THREAD
 	await: nhận buzzer/phiếu hẹn, trả control cho UI đến khi xong thì thực hiện dòng kế
+		await Task<T> trả về T.
+		await Task (không có kiểu generic) trả về void (biểu thức await không có giá trị).
 	async: hàm này có await
 		>> Task: buzzer (hẹn nhận kq), "string res = await t1/await t1"
 		>> Theo sau ASYNC là "TASK", theo sau await cũng là TASK
+
+
+	ASYNC TASK<T> GetName()
+		T res = AWAIT TASK2()
+		return res;
+
 QT (sig/slot): 1990
 EVENT (C#): 2000
 ASYNC: 2012 (có thể dùng event thay thế, nhưng code phân mảnh khó đọc và nhiều thứ rườm rà)
