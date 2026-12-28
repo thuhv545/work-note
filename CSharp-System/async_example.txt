@@ -5,7 +5,7 @@ NON-BLOCK UI OR ANY BGR-THREAD
 	async: hàm này có await
 		>> Task: buzzer (hẹn nhận kq), "string res = await t1/await t1"
 		>> Theo sau ASYNC là "TASK", theo sau await cũng là TASK
-
+		>> return <string> nhưng kiểu trả về lại là Task<string>, chính "async" đã bọc <string> vào Task
 
 	ASYNC TASK<T> GetName()
 		T res = AWAIT TASK2()

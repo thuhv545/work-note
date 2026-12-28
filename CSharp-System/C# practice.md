@@ -76,6 +76,46 @@ public interface IShape { double Area(); }
 
 public abstract class Base { public abstract void Run(); }
 public class Child : Base { public override void Run() { } }
+
+Đây là các phần nên nắm chắc, xếp theo thứ tự nên học. "Buộc phải" là theo đánh giá của mình.
+
+1. Class cơ bản
+
+Class và object: class là khuôn, new tạo ra object.
+Field, property, method, constructor.
+static: thuộc về class, không thuộc object nào.
+Access modifier: public, private, protected, internal.
+
+2. Kế thừa và đa hình
+
+Một class cha, nhiều interface; base để gọi lên cha.
+virtual / override: biến kiểu cha trỏ object con thì chạy hàm của con. Đây là phần quan trọng nhất.
+"new che hàm"" khác override: che thì gọi theo kiểu của biến.
+abstract bắt con viết, sealed cấm kế thừa.
+csharp
+Animal a = new Dog();
+a.Speak();   // Speak là virtual/override → chạy của Dog
+
+3. Interface
+
+Là hợp đồng, không new trực tiếp được.
+Abstract class vs interface: có code, dữ liệu chung và cùng họ thì abstract class; chỉ cần "làm được gì" thì interface.
+Hay gặp: IEnumerable<T>, IDisposable (đi với using), IComparable<T>.
+
+4. Kiểu liên quan
+
+class vs struct: gán class là chép tham chiếu, gán struct là chép giá trị.
+record: so sánh theo giá trị, có with.
+Equals / GetHashCode / ToString, đến từ object.
+
+5. Thiết kế
+
+Đóng gói: giấu dữ liệu, kiểm soát khi sửa.
+Composition hơn inheritance.
+Dependency injection: phụ thuộc vào interface, nhận qua constructor.
+SOLID: học sau cùng, khi đã viết kha khá code.
+
+Để biết mình nắm chưa, thử viết một chương trình nhỏ tính diện tích nhiều loại hình: có interface, hai ba class, một property kiểm tra giá trị, và một vòng foreach gọi chung.
 ```
 
 ## 6. Generics (đúng chỗ bạn đang học)
