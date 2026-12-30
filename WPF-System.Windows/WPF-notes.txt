@@ -32,6 +32,7 @@
 	- ViewModel gọi PC.Invoked(propName) => bắn propName đến View qua cơ chế Binding:  <TextBox Text="{Binding propName}" />
 		ViewModel chỉ chuẩn bị dữ liệu cho View đến lấy, View có thể thay đổi hoàn toàn (WPF sang MAUI) mà VM ko cần update gì
 		MVVM khác MVC, MVC thường dùng ở WEB, MVVM dùng trong APP	
+		OnPropertyChanged() {invoke} == "báo cho UI cập nhật"
 	
 	- x:Name: đặt tên để truy cập control từ C#. (truy cập TextBox từ trong code)
 	  Click="..." và các event khác: nối với hàm trong code-behind.

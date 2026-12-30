@@ -115,7 +115,7 @@ Composition hơn inheritance.
 Dependency injection: phụ thuộc vào interface, nhận qua constructor.
 SOLID: học sau cùng, khi đã viết kha khá code.
 
-Để biết mình nắm chưa, thử viết một chương trình nhỏ tính diện tích nhiều loại hình: có interface, hai ba class, một property kiểm tra giá trị, và một vòng foreach gọi chung.
+Để biết mình nắm chưa, thử viết một chương trình nhỏ tính diện tích nhiều loại hình: có interface, hai ba class, một property kiểm tra giá trị(khi set), và một vòng foreach gọi chung.
 ```
 
 ## 6. Generics (đúng chỗ bạn đang học)
